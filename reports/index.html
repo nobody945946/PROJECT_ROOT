@@ -1,0 +1,72 @@
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Quant Backtest Dashboard (Advanced) - Batch Summary</title>
+  <style>
+    body { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;
+           background:#0b1020; color:#e9eefc; margin:0; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 20px; }
+    .title { font-size: 22px; font-weight: 900; }
+    .sub { color:#aab5d6; font-size: 13px; margin-top:6px; }
+    .card { background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); border-radius: 16px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.25); margin-top:14px; }
+    table { width:100%; border-collapse: collapse; font-size: 13px; }
+    th,td { padding: 10px; border-bottom: 1px solid rgba(255,255,255,.10); text-align:left; }
+    th { color:#cfe0ff; font-weight: 900; }
+    a { color:#9ad0ff; text-decoration:none; }
+    a:hover { text-decoration: underline; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-weight:900; font-size:12px; }
+    .gradeS { background:#00d084; color:#062315; }
+    .gradeA { background:#5cd6ff; color:#05212b; }
+    .gradeB { background:#ffd166; color:#2a1e00; }
+    .gradeC { background:#fca311; color:#2b1400; }
+    .gradeD { background:#ff5c8a; color:#2b0010; }
+    .gradeF { background:#ff2d2d; color:#2b0000; }
+    .muted { color:#aab5d6; }
+    .filters { display:flex; gap:10px; flex-wrap:wrap; margin-top: 10px; }
+    input { padding:10px; border-radius: 12px; border:1px solid rgba(255,255,255,.12); background: rgba(0,0,0,.25); color:#e9eefc; width: 260px; }
+    @media (max-width: 980px){
+      input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="title">Quant Backtest Dashboard (Advanced) - Batch Summary</div>
+  <div class="sub">
+    這是批次回測總覽。點擊 Report 可開啟單股儀表板。所有股票（含虧損）都保留，避免幸存者偏差。
+  </div>
+
+  <div class="card">
+    <div class="filters">
+      <input id="q" placeholder="搜尋股票代號 (例如 2330 或 AAPL)..." oninput="filterTable()" />
+      <div class="muted">共 0 檔</div>
+    </div>
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th>股票</th><th>評級</th><th>CAGR</th><th>MDD</th><th>Sharpe</th><th>WinRate</th><th>Trades</th><th>Alpha</th><th>Report</th>
+        </tr>
+      </thead>
+      <tbody>
+      
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+function filterTable(){
+  const q = document.getElementById('q').value.toLowerCase();
+  const rows = document.querySelectorAll('#tbl tbody tr');
+  rows.forEach(tr => {
+    const t = tr.children[0].innerText.toLowerCase();
+    tr.style.display = t.includes(q) ? '' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>
